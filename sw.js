@@ -1,6 +1,6 @@
 // Service worker : met l'application en cache pour un usage hors ligne.
 // Incrémenter CACHE à chaque modification des fichiers listés.
-const CACHE = 'gamescoring-v13';
+const CACHE = 'gamescoring-v14';
 const ASSETS = [
   './',
   'index.html',
@@ -38,6 +38,7 @@ const ASSETS = [
   'js/games/draftosaurus.js',
   'js/games/agricola2.js',
   'js/games/carcassonne.js',
+  'js/games/cabanga.js',
   'js/games/custom.js',
   'icons/icon.svg',
   'icons/icon-192.png',

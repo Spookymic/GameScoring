@@ -24,9 +24,10 @@ import sixquiprend from './sixquiprend.js';
 import draftosaurus from './draftosaurus.js';
 import agricola2 from './agricola2.js';
 import carcassonne from './carcassonne.js';
+import cabanga from './cabanga.js';
 import custom from './custom.js';
 
-export const GAMES = [harmonies, oeufs, akropolis, qwixx, mtg, lorcana, swu, pixies, seasalt, courtisans, faraway, pikomino, encore, skyjo, dix, dice421, flip7, uno, sixquiprend, draftosaurus, agricola2, carcassonne, custom];
+export const GAMES = [harmonies, oeufs, akropolis, qwixx, mtg, lorcana, swu, pixies, seasalt, courtisans, faraway, pikomino, encore, skyjo, dix, dice421, flip7, uno, sixquiprend, draftosaurus, agricola2, carcassonne, cabanga, custom];
 
 export const getGame = (id) => GAMES.find((g) => g.id === id);
 
@@ -43,7 +44,7 @@ const CATEGORY_OF = {
   oeufs: 'des', qwixx: 'des', pikomino: 'des', encore: 'des', dice421: 'des',
   mtg: 'jcc', lorcana: 'jcc', swu: 'jcc',
   pixies: 'cartes', seasalt: 'cartes', courtisans: 'cartes', faraway: 'cartes', skyjo: 'cartes', dix: 'cartes',
-  flip7: 'cartes', uno: 'cartes', sixquiprend: 'cartes',
+  flip7: 'cartes', uno: 'cartes', sixquiprend: 'cartes', cabanga: 'cartes',
   custom: 'autre',
 };
 export const categoryOf = (game) => CATEGORY_OF[game.id] ?? 'autre';

@@ -2,6 +2,14 @@
 
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et les numéros de version suivent le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [1.8.0] - 2026-12-02
+
+### Ajouté
+
+- **Cabanga!** : feuille de manches.
+  - Cartes restées en main comptées par valeur de pénalité (1, 2 ou 3) ; celui qui a vidé sa main marque 0.
+  - Fin de partie dès qu’un joueur atteint 18 points, le plus petit total gagne.
+
 ## [1.7.0] - 2026-10-22
 
 ### Ajouté

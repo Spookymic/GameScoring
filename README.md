@@ -32,6 +32,7 @@ C'est une PWA (application web installable) : elle fonctionne hors ligne, garde 
 | Draftosaurus | Calculateur du parc : zones (été ou hiver), rivière, T. rex ; départage au moins de T. rex | Marina (plésiosaures), Aerial Show (volière) |
 | Agricola 2 joueurs | Les Fermiers de la Lande – Big Box : animaux et bonus par espèce calculés, extensions de ferme, stalles, étables, bâtiments ; départage par le premier joueur | Big Box (bâtiments des extensions : points saisis, aide pour les formules) |
 | Carcassonne | Chaque évaluation saisie (route, ville, abbaye, pré…) avec calcul des points, égalités de majorité, piste de 50 et tours | Abbé et Rivière, Auberges et Cathédrales, Marchands et Bâtisseurs, Princesse et Dragon, La Tour |
+| Cabanga! | Points de pénalité des cartes restées en main, comptées par valeur (1, 2 ou 3) ; celui qui a vidé sa main marque 0 ; fin à 18, le plus bas gagne | — |
 | **Feuille libre** | Feuille paramétrable : nom du jeu, saisie par manches ou par catégories, score le plus haut ou le plus bas, score de fin et nombre de manches facultatifs ; les feuilles déjà utilisées sont proposées comme modèles | — |
 
 Les extensions se cochent au moment de créer la partie. Les options qui dépendent d'une extension n'apparaissent que si elle est cochée.

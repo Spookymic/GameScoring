@@ -253,6 +253,12 @@ Légende :
 - ✅ Princesse et Dragon : fée +1 en début de tour, +3 à l’évaluation.
 - ⚠️ La Tour : la rançon de 3 points n’est confirmée que par des sources secondaires.
 
+## Cabanga! (Amigo / Gigamic)
+
+- ⚠️ La manche s’arrête quand un joueur n’a plus de cartes en main. Les autres marquent les symboles de pénalité (1 à 3) des cartes qu’ils gardent. La partie s’arrête dès qu’un joueur atteint 18 points, et le plus petit total gagne. Ces règles viennent de revendeurs : le livret officiel n’a pas été trouvé en ligne.
+- ⚠️ Égalité finale : victoire partagée. Nombre de joueurs retenu : 3 à 6.
+- Sources : [Philibert](https://www.philibertnet.com/en/amigo/128319-cabanga-4007396023534.html), [Espritjeu](https://www.espritjeu.com/cabanga.html)
+
 ## Dix (Lucky Duck Games, édition française de TEN)
 
 - ✅ 1 point par carte de la plus longue suite de chaque couleur ; une suite de 1 à 9 vaut 10. Égalité : la monnaie restante, puis le moins de cartes.
