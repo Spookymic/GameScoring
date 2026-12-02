@@ -2,6 +2,23 @@
 
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et les numéros de version suivent le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [1.9.0] - 2026-12-02
+
+### Ajouté
+
+- **7 Wonders** : calculateur de fin de partie.
+  - Points militaires par âge, science calculée avec les jokers placés au mieux, trésor ; départage par les pièces.
+  - Extensions Leaders, Cities (dettes, jusqu’à 8 joueurs), Armada et Edifice.
+- **7 Wonders Duel** : décompte civil ou victoire immédiate (militaire, scientifique, politique) ; départage par les bâtiments civils. Extensions Pantheon et Agora.
+- **Les Aventuriers du Rail** : trajets par longueur, billets réussis et ratés, plus long chemin.
+  - Cartes USA et Europe (gares, trajet de 8).
+  - Extension USA 1910 (Globe-trotter).
+- **Kingdomino** : domaines (cases × couronnes), Harmonie, Empire du milieu, Age of Giants.
+- **Splendor** : prestige et nobles, départage au moins de cartes.
+- **Azul** : score de la piste et mur à toucher, les bonus de lignes, colonnes et couleurs sont calculés.
+- **Love Letter** : pions Faveur par manche, Espionne, objectif selon l’édition.
+- **Yams / Yahtzee** : feuille de score complète, bonus du haut et prime Yams.
+
 ## [1.8.0] - 2026-12-02
 
 ### Ajouté

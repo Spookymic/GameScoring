@@ -89,6 +89,15 @@ export function scoreGrid({ players, rows, total }) {
   return h('div', { class: 'grid-wrap' }, table);
 }
 
+// Grille de compteurs : items [{ key, label, hint?, max?, min?, input?: 'num' }] stockés dans sheet[key].
+export function calcGrid(items, sheet, onChange) {
+  return h('div', { class: 'calc-grid' }, items.map((it) => h('div', { class: 'calc-item' },
+    h('span', { class: 'counter-label' }, it.label, it.hint && h('small', null, it.hint)),
+    it.input === 'num'
+      ? numInput(sheet[it.key], (v) => { sheet[it.key] = v; onChange(it); }, { label: it.label })
+      : stepper(sheet[it.key] ?? 0, (v) => { sheet[it.key] = v; onChange(it); }, { min: it.min ?? 0, max: it.max ?? 99, label: it.label }))));
+}
+
 export function banner(content, action) {
   return h('div', { class: 'banner' }, h('span', null, content), action);
 }

@@ -686,3 +686,32 @@ dialog.tools > * + * { margin-top: 12px; }
 .zone-input .district-value { min-width: 2ch; text-align: right; }
 .big-check { width: 28px; height: 28px; accent-color: var(--primary); }
 .event-log { margin: 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: 4px; font-size: 0.9rem; }
+
+/* Azul */
+.azul-wall { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; max-width: 320px; width: 100%; align-self: center; }
+.azul-cell {
+  aspect-ratio: 1;
+  border-radius: 8px;
+  border: 2px solid var(--tile, var(--border));
+  background: color-mix(in srgb, var(--tile, var(--surface-2)) 18%, var(--surface));
+  cursor: pointer;
+}
+.azul-cell.on { background: var(--tile, var(--primary)); box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.35); }
+.azul-wall.grey .azul-cell { --tile: var(--muted); }
+
+/* Yams */
+.cell-select {
+  width: 100%;
+  min-width: 58px;
+  padding: 6px 4px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.cell-select.scratched { color: var(--muted); text-decoration: line-through; }
+.grid .subtotal th, .grid .subtotal td { background: var(--surface-2); font-size: 0.85rem; }
+.grid.yams td .stepper { justify-content: center; }

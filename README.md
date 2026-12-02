@@ -33,6 +33,14 @@ C'est une PWA (application web installable) : elle fonctionne hors ligne, garde 
 | Agricola 2 joueurs | Les Fermiers de la Lande – Big Box : animaux et bonus par espèce calculés, extensions de ferme, stalles, étables, bâtiments ; départage par le premier joueur | Big Box (bâtiments des extensions : points saisis, aide pour les formules) |
 | Carcassonne | Chaque évaluation saisie (route, ville, abbaye, pré…) avec calcul des points, égalités de majorité, piste de 50 et tours | Abbé et Rivière, Auberges et Cathédrales, Marchands et Bâtisseurs, Princesse et Dragon, La Tour |
 | Cabanga! | Points de pénalité des cartes restées en main, comptées par valeur (1, 2 ou 3) ; celui qui a vidé sa main marque 0 ; fin à 18, le plus bas gagne | — |
+| 7 Wonders | Calculateur : victoires et défaites militaires par âge, pièces, merveille, bâtiments ; points de science calculés (jokers placés au mieux) ; départage par les pièces | Leaders, Cities (dettes, 8 joueurs), Armada, Edifice |
+| 7 Wonders Duel | Décompte civil (zone du pion Conflit, bâtiments, merveilles, jetons Progrès, pièces) ou victoire immédiate ; départage par les bâtiments civils | Pantheon, Agora (suprématie politique) |
+| Les Aventuriers du Rail | Trajets comptés par longueur, valeurs des billets réussis et ratés, plus long chemin ; départage par les billets réussis | Carte USA ou Europe (gares, trajet de 8), USA 1910 (Globe-trotter) |
+| Kingdomino | Domaines saisis (cases × couronnes), Harmonie et Empire du milieu ; départage par le plus grand domaine puis les couronnes | Age of Giants (tuiles Défi, 5 joueurs) |
+| Splendor | Prestige des cartes + 3 par noble ; départage au moins de cartes achetées | — |
+| Azul | Score de la piste + mur à toucher : lignes, colonnes et couleurs complètes calculées ; départage par les lignes | Mur coloré ou gris |
+| Love Letter | Gagnant(s) de chaque manche et Espionne ; objectif selon l'édition et le nombre de joueurs | Édition 2019 (2 à 6) ou originale (2 à 4) |
+| Yams / Yahtzee | Feuille complète à 13 cases (listes de valeurs possibles, case barrée), bonus de 35 à 63, prime Yams | Prime Yams facultative |
 | **Feuille libre** | Feuille paramétrable : nom du jeu, saisie par manches ou par catégories, score le plus haut ou le plus bas, score de fin et nombre de manches facultatifs ; les feuilles déjà utilisées sont proposées comme modèles | — |
 
 Les extensions se cochent au moment de créer la partie. Les options qui dépendent d'une extension n'apparaissent que si elle est cochée.

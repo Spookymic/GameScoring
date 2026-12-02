@@ -259,6 +259,46 @@ Légende :
 - ⚠️ Égalité finale : victoire partagée. Nombre de joueurs retenu : 3 à 6.
 - Sources : [Philibert](https://www.philibertnet.com/en/amigo/128319-cabanga-4007396023534.html), [Espritjeu](https://www.espritjeu.com/cabanga.html)
 
+## 7 Wonders (Repos Production)
+
+- ✅ Militaire : +1, +3, +5 par victoire aux âges I, II, III, −1 par défaite. Trésor : 1 point par 3 pièces. Science : nombre de chaque symbole au carré, plus 7 par série de 3 symboles différents. Égalité : le plus de pièces.
+- ⚠️ Les jokers scientifiques (guilde des scientifiques, Babylone…) sont attribués au symbole qui rapporte le plus.
+- ⚠️ Leaders, Cities, Armada, Edifice : les points de l’extension sont saisis, pas calculés. Seules les dettes de Cities (−1 par jeton) sont décomptées par l’appli.
+
+## 7 Wonders Duel (Repos Production)
+
+- ✅ Pion Conflit : 0, 2, 5 ou 10 points selon la zone. 1 point par 3 pièces. Suprématie militaire ou scientifique (6 symboles différents) : victoire immédiate. Égalité : le plus de points de bâtiments civils, sinon victoire partagée.
+- ⚠️ Pantheon et Agora : points saisis ; la suprématie politique d’Agora est une victoire immédiate.
+
+## Les Aventuriers du Rail (Days of Wonder)
+
+- ✅ Trajets : 1, 2, 4, 7, 10, 15 points pour 1 à 6 wagons, 21 pour 8 (Europe). Billets réussis ajoutés, billets ratés retirés. Plus long chemin (ou Européen Express) : +10. Europe : +4 par gare non posée. USA 1910 : Globe-trotter +15.
+- ✅ Égalité : le plus de billets réussis, puis le plus long chemin.
+
+## Kingdomino (Blue Orange)
+
+- ✅ Chaque domaine vaut ses cases × ses couronnes. Règles additionnelles : Harmonie +5, Empire du milieu +10. Égalité : le plus grand domaine, puis le plus de couronnes.
+- ⚠️ Age of Giants : les points des tuiles Défi sont saisis.
+
+## Splendor (Space Cowboys)
+
+- ✅ Prestige des cartes + 3 par noble. Fin dès 15 points, en finissant le tour. Égalité : le moins de cartes Développement.
+
+## Azul (Plan B / Next Move)
+
+- ✅ Les points de pose et le plancher sont déjà sur la piste. En fin de partie : +2 par ligne complète, +7 par colonne, +10 par couleur complète. Égalité : le plus de lignes complètes.
+- ⚠️ Mur gris : les couleurs complètes sont comptées à la main, la position des couleurs y étant libre.
+
+## Love Letter (Z-Man / Filosofia)
+
+- ✅ Édition 2019 : 6, 5, 4, 3, 3 pions Faveur pour 2, 3, 4, 5, 6 joueurs ; l’Espionne donne +1 au seul joueur encore en jeu qui l’a jouée ou défaussée. Édition originale : 7, 5, 4 pions pour 2, 3, 4 joueurs.
+- ⚠️ Égalité en fin de partie : victoire partagée.
+
+## Yams / Yahtzee
+
+- ✅ Règles Yahtzee : bonus de 35 si le haut atteint 63 ; full 25, petite suite 30, grande suite 40, Yams 50 ; brelan, carré et chance = somme des 5 dés ; +100 par Yams supplémentaire si la case Yams vaut 50.
+- ⚠️ Les règles familiales du Yams varient beaucoup. La prime Yams peut être désactivée.
+
 ## Dix (Lucky Duck Games, édition française de TEN)
 
 - ✅ 1 point par carte de la plus longue suite de chaque couleur ; une suite de 1 à 9 vaut 10. Égalité : la monnaie restante, puis le moins de cartes.
