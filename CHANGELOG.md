@@ -2,6 +2,12 @@
 
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et les numéros de version suivent le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [1.9.1] - 2026-12-14
+
+### Corrigé
+
+- **Évolution des scores** : la vue en tableau détaille les points de chaque manche et une ligne Total, au lieu de répéter le cumul ; la courbe reste un cumul.
+
 ## [1.9.0] - 2026-12-02
 
 ### Ajouté

@@ -108,10 +108,13 @@ export function scoreChart({ names, colors, points, unit = 'pts', roundLabel = '
   const legend = names.length >= 2 && h('div', { class: 'chart-legend' }, names.map((name, i) => h('span', { class: 'chart-legend-item' },
     h('span', { class: 'swatch', style: `background:${colors[i]}` }), name)));
 
+  // Le tableau détaille les points de chaque manche (le cumul reste sur la courbe), avec le total final.
+  const rounds = points.map((row, k) => row.map((v, i) => Math.round((v - (k ? points[k - 1][i] : 0)) * 100) / 100));
   const table = h('details', { class: 'chart-table' }, h('summary', null, 'Voir en tableau'),
     h('div', { class: 'grid-wrap' }, h('table', { class: 'grid' },
       h('thead', null, h('tr', null, h('th', null), names.map((n) => h('th', null, n)))),
-      h('tbody', null, points.map((row, k) => h('tr', null, h('th', { scope: 'row' }, `${roundLabel} ${k + 1}`), row.map((v) => h('td', { class: 'total' }, v))))))));
+      h('tbody', null, rounds.map((row, k) => h('tr', null, h('th', { scope: 'row' }, `${roundLabel} ${k + 1}`), row.map((v) => h('td', { class: 'total' }, v))))),
+      h('tfoot', null, h('tr', null, h('th', { scope: 'row' }, 'Total'), points.at(-1).map((v) => h('td', { class: 'total' }, v)))))));
 
-  return h('div', { class: 'chart' }, legend, wrap, h('p', { class: 'muted small' }, `Cumul en ${unit} après chaque ${roundLabel.toLowerCase()}.`), table);
+  return h('div', { class: 'chart' }, legend, wrap, h('p', { class: 'muted small' }, `Cumul en ${unit} après chaque ${roundLabel.toLowerCase()} ; le tableau détaille les points de chaque manche.`), table);
 }
