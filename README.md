@@ -17,10 +17,10 @@ C'est une PWA (application web installable) : elle fonctionne hors ligne, garde 
 | Magic: The Gathering | Points de vie, poison, dégâts de commandant ; en duel, la carte du haut est retournée | Classique (20), Commander (40), Brawl (25 / 30) |
 | Lorcana | Compteur de lore, objectif modifiable pour chaque joueur | Format Coconut (25), effet « adversaires à 25 » |
 | Star Wars: Unlimited | Dégâts sur la base de chaque joueur, PV de la base réglables, jeton d'initiative ; en duel, la carte du haut est retournée | Twin Suns (3-4 joueurs) : jeton blast, la base qui a le plus de PV restants gagne |
-| Pixies | 3 manches : cartes validées, spirales, croix, plus grande zone × 2 / 3 / 4 | Flower Power (cartes face cachée à 5 points, jusqu'à 6 joueurs) |
+| Pixies | 3 manches : cartes validées, spirales, croix, plus grande zone × 2 / 3 / 4 | Flower Power (cartes face cachée à 5 points, jusqu'à 6 joueurs), Little Giants (grille agrandie, points de l'extension saisis) |
 | Sea Salt & Paper | Calculateur de cartes par joueur ; fin de manche STOP, Dernière chance ou pioche vide ; 4 sirènes | Extra Salt, Extra Pepper (événement de la manche) |
 | Courtisans | Statut de chaque famille à la table de la reine, cartes de chaque famille dans le domaine, missions (+3) | Diplomates & Confidents (jusqu'à 6 joueurs, mode équipes) |
-| Faraway | Points des 8 régions (comptées à rebours) et des sanctuaires, plus petite carte pour départager | Les Peuples du Dessous (7 joueurs), Sous un ciel d'étoiles |
+| Faraway | Points des 8 régions (comptées à rebours) et des sanctuaires, plus petite carte pour départager | Les Peuples du Dessous (7 joueurs), Sous un ciel d'étoiles, Au-delà du voile (cartes Esprit) |
 | Pikomino | Pickominos de chaque joueur à toucher (un vol passe la tuile d'une pile à l'autre), vers comptés | Extrawurm (pickominos 11 et 13, vers grillés) |
 | Encore ! | Colonnes (1er ou plus tard), couleurs (5 / 3), jokers, étoiles ; fin à 2 couleurs | Encore et encore ! (cœurs, lignes, dés spéciaux), blocs de feuilles I à VI |
 | Skyjo | Score de manche, doublé pour celui qui finit sans avoir strictement le plus petit ; fin à 100, le plus bas gagne | Skyjo Action, Skyjo – Extension (rappels de règles) |
@@ -36,7 +36,7 @@ C'est une PWA (application web installable) : elle fonctionne hors ligne, garde 
 | 7 Wonders | Calculateur : victoires et défaites militaires par âge, pièces, merveille, bâtiments ; points de science calculés (jokers placés au mieux) ; départage par les pièces | Leaders, Cities (dettes, 8 joueurs), Armada, Edifice |
 | 7 Wonders Duel | Décompte civil (zone du pion Conflit, bâtiments, merveilles, jetons Progrès, pièces) ou victoire immédiate ; départage par les bâtiments civils | Pantheon, Agora (suprématie politique) |
 | Les Aventuriers du Rail | Trajets comptés par longueur, valeurs des billets réussis et ratés, plus long chemin ; départage par les billets réussis | Carte USA ou Europe (gares, trajet de 8), USA 1910 (Globe-trotter) |
-| Kingdomino | Domaines saisis (cases × couronnes), Harmonie et Empire du milieu ; départage par le plus grand domaine puis les couronnes | Age of Giants (tuiles Défi, 5 joueurs) |
+| Kingdomino | Domaines saisis (cases × couronnes), Harmonie et Empire du milieu ; départage par le plus grand domaine puis les couronnes | Age of Giants (tuiles Défi, 5 joueurs), Les Trésors Perdus (gemmes, victoire immédiate à 5 types) |
 | Splendor | Prestige des cartes + 3 par noble ; départage au moins de cartes achetées | — |
 | Azul | Score de la piste + mur à toucher : lignes, colonnes et couleurs complètes calculées ; départage par les lignes | Mur coloré ou gris |
 | Love Letter | Gagnant(s) de chaque manche et Espionne ; objectif selon l'édition et le nombre de joueurs | Édition 2019 (2 à 6) ou originale (2 à 4) |
@@ -80,9 +80,13 @@ La PWA doit être servie en **HTTPS** pour être installable et fonctionner hors
 Il faut seulement Node.js, pour le serveur local et la génération des icônes. Il n'y a ni dépendance ni étape de build.
 
 ```bash
-npm start            # serveur local sur http://localhost:8080
+npm start            # serveur local sur http://127.0.0.1:8080 (cette machine seulement)
 npm run icons        # régénère les icônes PNG dans icons/
 ```
+
+Pour tester depuis un téléphone du même réseau : `node tools/serve.mjs 8080 0.0.0.0`. Le serveur ne sert jamais les fichiers et dossiers cachés, comme `.git`.
+
+La page déclare une Content-Security-Policy (dans [index.html](index.html)) : seuls les scripts, styles et images du site sont autorisés. Les styles dynamiques doivent passer par `element.style`, jamais par un attribut `style` écrit en texte.
 
 Pour publier une nouvelle version :
 

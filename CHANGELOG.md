@@ -2,6 +2,26 @@
 
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et les numéros de version suivent le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [1.10.0] - 2026-12-16
+
+### Ajouté
+
+- **Faraway – Au-delà du voile** : ligne « Cartes Esprit » pour les points des objectifs communs.
+- **Kingdomino – Les Trésors Perdus** : couronnes des gemmes comptées dans les domaines ; réunir les 5 types de gemmes donne la victoire immédiate.
+- **Pixies – Little Giants** : grille agrandie et ligne pour les points des cartes de l’extension.
+
+### Corrigé
+
+- **Faraway** : le mot « false » ne s’affiche plus au-dessus du tableau quand l’extension Sous un ciel d’étoiles n’est pas cochée.
+
+### Sécurité
+
+- **Content-Security-Policy** : la page n'accepte que les scripts, styles et images du site lui-même ; les couleurs du graphique passent désormais par le CSSOM pour la respecter.
+- **Serveur de développement** (`tools/serve.mjs`) :
+  - il n'écoute que sur 127.0.0.1 par défaut ; l'hôte se passe en 2e argument pour un test sur le réseau local ;
+  - il refuse les fichiers et dossiers cachés, comme `.git` ;
+  - une URL mal encodée renvoie une erreur 400 au lieu d'arrêter le serveur.
+
 ## [1.9.1] - 2026-12-14
 
 ### Corrigé

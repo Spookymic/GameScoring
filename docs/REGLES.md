@@ -86,7 +86,8 @@ Légende :
   - plus grande zone : 2, 3 puis 4 points par carte selon la manche.
 - ✅ Égalité : victoire partagée.
 - ⚠️ Flower Power : 5 points par carte face cachée non recouverte. Le livret de l'extension n'a pas été trouvé, donc la condition exacte reste à vérifier.
-- Source : [règles FR](https://ilo307.fidelio.ca/Public/img/catalog/PIXIES_rulebook_FR.pdf)
+- ⚠️ Little Giants (octobre 2026) : 14 cartes posées au-dessus ou à gauche de la grille, avec des effets de ligne et de colonne. Le livret n'a pas été trouvé : l'appli ajoute une ligne « Little Giants » où l'on saisit les points de l'extension, et les cartes ajoutées se comptent dans les lignes habituelles.
+- Sources : [règles FR](https://ilo307.fidelio.ca/Public/img/catalog/PIXIES_rulebook_FR.pdf), [Little Giants (Play-in)](https://www.play-in.com/fr/produit/669906/pixies-extension-little-giants)
 
 ## Sea Salt & Paper (Bombyx)
 
@@ -121,7 +122,7 @@ Légende :
 - ✅ On saisit les points de chaque région (comptées de la dernière à la première) et des sanctuaires, comme sur le carnet officiel. Égalité : la plus petite carte (temps d'exploration) gagne.
 - ✅ Les Peuples du Dessous : jusqu'à 7 joueurs.
 - ✅ Sous un ciel d'étoiles : les météores restent visibles dès le début du décompte.
-- Non pris en charge : Au-delà du voile, dont les règles sortent le 13 novembre 2026.
+- ⚠️ Au-delà du voile (novembre 2026) : 12 ou 13 cartes Esprit, objectifs communs pris par le premier joueur qui remplit leur condition et glissés sous sa dernière région. Leur valeur n'a pas été trouvée : les points se saisissent sur une ligne « Cartes Esprit ». [Fiche Play-in](https://www.play-in.com/fr/produit/669197/faraway-extension-au-dela-du-voile)
 - Source : [règles FR](https://media.play-in.com/pdf/rules_games/faraway_-_regles_fr.pdf)
 
 ## Pikomino (Gigamic / Zoch)
@@ -279,6 +280,8 @@ Légende :
 
 - ✅ Chaque domaine vaut ses cases × ses couronnes. Règles additionnelles : Harmonie +5, Empire du milieu +10. Égalité : le plus grand domaine, puis le plus de couronnes.
 - ⚠️ Age of Giants : les points des tuiles Défi sont saisis.
+- ✅ Les Trésors Perdus (octobre 2026) : une gemme se pose à l'intersection de 4 paysages différents. Ses couronnes s'ajoutent à celles du domaine (le joker n'en apporte qu'une), et réunir les 5 types de gemmes fait gagner immédiatement. [Règles FR](https://blueorangegames.eu/wp-content/uploads/2026/04/KINGDOMINO-BOOSTER-RULES-FR.pdf)
+- ⚠️ Une source anglaise évoque des gemmes « crâne » qui annulent un domaine. Les extraits officiels n'en parlent pas, donc l'appli ne la gère pas.
 
 ## Splendor (Space Cowboys)
 

@@ -11,7 +11,12 @@ const LABEL_GAP = 12;
 
 function s(tag, attrs = {}, ...children) {
   const el = document.createElementNS(SVG, tag);
-  for (const [k, v] of Object.entries(attrs)) if (v != null) el.setAttribute(k, v);
+  // style passe par le CSSOM : la Content-Security-Policy bloque les attributs style écrits en texte.
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v == null) continue;
+    if (k === 'style') el.style.cssText = v;
+    else el.setAttribute(k, v);
+  }
   el.append(...children);
   return el;
 }

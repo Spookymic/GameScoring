@@ -33,6 +33,7 @@ export default {
   ],
   expansions: [
     { key: 'giants', name: 'Age of Giants', description: 'Tuiles Défi et géants (ils cachent des couronnes), jusqu’à 5 joueurs' },
+    { key: 'tresors', name: 'Les Trésors Perdus', description: 'Gemmes à couronnes ; 5 types de gemmes réunis = victoire immédiate' },
   ],
 
   init: (players) => players.map(() => ({ domains: [] })),
@@ -68,9 +69,12 @@ export default {
         h('span', { class: 'counter-label' }, label),
         h('input', { type: 'checkbox', class: 'big-check', checked: Boolean(s[key]), onchange: (e) => { s[key] = e.target.checked; changed(); } }));
       return h('div', { class: 'stack' },
-        h('p', { class: 'muted small' }, 'Ajoutez chaque domaine qui contient au moins une couronne.'),
+        h('p', { class: 'muted small' }, hasExpansion(options, 'tresors')
+          ? 'Ajoutez chaque domaine qui contient au moins une couronne, en comptant celles des gemmes posées dessus.'
+          : 'Ajoutez chaque domaine qui contient au moins une couronne.'),
         list,
         h('button', { type: 'button', class: 'btn block', onclick: () => { s.domains.push({ squares: 1, crowns: 1 }); drawList(); changed(); } }, '＋ Ajouter un domaine'),
+        hasExpansion(options, 'tresors') && check('gems5', '💎 5 types de gemmes réunis (victoire immédiate)'),
         options.harmony && check('harmony', `☯️ Harmonie (+${HARMONY})`),
         options.middle && check('middle', `🏰 Empire du milieu (+${MIDDLE})`),
         hasExpansion(options, 'giants') && h('div', { class: 'counter-line' },
@@ -87,6 +91,10 @@ export default {
 
   results({ data, options }) {
     const scores = data.map((s) => score(s, options));
+    const detail = (s) => `${parts(s, options).map(([icon, v]) => `${icon} ${v}`).join(' · ')} · ${domains(s).length} domaine(s)`;
+    // Les Trésors Perdus : réunir les 5 types de gemmes fait gagner tout de suite, sans décompte.
+    const gems = hasExpansion(options, 'tresors') ? data.flatMap((s, i) => (s.gems5 ? [i] : [])) : [];
+    if (gems.length) return { scores, winners: gems, details: data.map((s) => (s.gems5 ? '💎 5 gemmes : victoire immédiate' : detail(s))) };
     // Égalité : le plus grand domaine, puis le plus de couronnes.
     let tied = winnersBy(scores);
     const big = Math.max(...tied.map((i) => largest(data[i])));
@@ -95,7 +103,7 @@ export default {
     return {
       scores,
       winners: tied.filter((i) => crowns(data[i]) === most),
-      details: data.map((s) => `${parts(s, options).map(([icon, v]) => `${icon} ${v}`).join(' · ')} · ${domains(s).length} domaine(s)`),
+      details: data.map(detail),
     };
   },
 };

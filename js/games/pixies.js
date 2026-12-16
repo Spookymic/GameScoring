@@ -11,6 +11,7 @@ function rows(options, round) {
     { key: 'spirals', icon: '🌀', label: 'Spirales', hint: '+1 chacune', sign: 1 },
     { key: 'crosses', icon: '❌', label: 'Croix', hint: '−1 chacune', sign: -1 },
     { key: 'zone', icon: '🟦', label: 'Plus grande zone', hint: `Nb de cartes × ${zoneValue(round)}`, sign: zoneValue(round) },
+    hasExpansion(options, 'giants') && { key: 'giants', icon: '🍄', label: 'Little Giants', hint: 'Points ou pénalités des cartes de l’extension', sign: 1 },
     hasExpansion(options, 'flowerpower') && { key: 'faceDown', icon: '🂠', label: 'Cartes face cachée', hint: `Non recouvertes × ${FACE_DOWN_POINTS}`, sign: FACE_DOWN_POINTS },
   ].filter(Boolean);
 }
@@ -29,6 +30,7 @@ export default {
   maxPlayersFor: (options) => (hasExpansion(options, 'flowerpower') ? 6 : 5),
   expansions: [
     { key: 'flowerpower', name: 'Flower Power', description: 'Cartes bicolores, cartes face cachée à 5 points, jusqu’à 6 joueurs' },
+    { key: 'giants', name: 'Little Giants', description: 'Grille agrandie (cartes au-dessus ou à gauche) ; effets de ligne et de colonne saisis' },
   ],
 
   init: (players) => Array.from({ length: ROUNDS }, () => players.map(() => ({}))),
@@ -52,8 +54,9 @@ export default {
     });
 
     refreshSummary();
-    root.append(h('h2', { class: 'section-title' }, 'Total de la partie'), summary, tabs.el,
-      h('p', { class: 'muted small' }, 'Une zone compte au moins 2 cartes de même couleur reliées orthogonalement. La carte multicolore compte pour toutes les couleurs.'));
+    root.append(...[h('h2', { class: 'section-title' }, 'Total de la partie'), summary, tabs.el,
+      h('p', { class: 'muted small' }, 'Une zone compte au moins 2 cartes de même couleur reliées orthogonalement. La carte multicolore compte pour toutes les couleurs.'),
+      hasExpansion(options, 'giants') && h('p', { class: 'muted small' }, '🍄 Little Giants : comptez aussi les cartes posées au-dessus ou à gauche de la grille. Les effets de ligne et de colonne des cartes de l’extension se saisissent sur la ligne Little Giants.')].filter(Boolean));
   },
 
   timeline: ({ data, options }) => ({ points: cumulate(data.map((round, r) => round.map((sheet) => roundScore(sheet, options, r)))) }),
