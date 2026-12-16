@@ -2,6 +2,18 @@
 
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et les numéros de version suivent le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [1.10.1] - 2026-12-16
+
+### Sécurité
+
+- **Import d'une sauvegarde** : chaque partie est vérifiée (identifiant, jeu, joueurs, scores, gagnants, date) ; celles qui sont incomplètes ou abîmées sont ignorées et comptées dans le message d'import. Les profils ne gardent qu'une couleur et un avatar valides, les options qu'une liste d'extensions et des valeurs simples. Un fichier de plus de 20 Mo ou qui n'est pas du JSON est refusé.
+- **Profils** : un joueur nommé `__proto__` ou `constructor` ne peut plus modifier le prototype des objets.
+
+### Corrigé
+
+- Une partie aux données illisibles affiche un message, sur l'écran de jeu comme sur la courbe d'évolution, au lieu d'un écran cassé.
+- Le même fichier de sauvegarde peut être réimporté sans recharger la page.
+
 ## [1.10.0] - 2026-12-16
 
 ### Ajouté

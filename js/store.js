@@ -1,15 +1,79 @@
 // Persistance locale (localStorage) : joueurs connus et leurs profils, jeux favoris, historique et partie en cours.
 const KEY = 'gamescoring:v1';
-const empty = () => ({ players: [], profiles: {}, favorites: [], history: [], current: null });
-
-let state = read();
+const empty = () => ({ players: [], profiles: dict(), favorites: [], history: [], current: null });
 
 function read() {
   try {
-    return { ...empty(), ...JSON.parse(localStorage.getItem(KEY)) };
+    const saved = { ...empty(), ...JSON.parse(localStorage.getItem(KEY)) };
+    return { ...saved, profiles: cleanProfiles(saved.profiles) };
   } catch {
     return empty();
   }
+}
+
+// ---- validation des données importées (et des profils relus)
+const MAX_NAME = 40;
+const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+const str = (v, max) => (typeof v === 'string' && v.trim() !== '' && v.length <= max ? v : null);
+const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
+const strings = (v, max) => (Array.isArray(v) ? v.filter((s) => str(s, max)) : []);
+
+// Dictionnaire sans prototype : un joueur nommé « __proto__ » ou « constructor » reste un nom comme un autre.
+const dict = () => Object.create(null);
+
+function cleanProfiles(raw) {
+  const out = dict();
+  if (!isObj(raw)) return out;
+  for (const name of Object.keys(raw)) {
+    const p = raw[name];
+    if (!str(name, MAX_NAME) || !isObj(p)) continue;
+    const profile = {};
+    if (Number.isInteger(p.color) && p.color >= 0 && p.color < 8) profile.color = p.color;
+    if (str(p.avatar, 16)) profile.avatar = p.avatar;
+    out[name] = profile;
+  }
+  return out;
+}
+
+// Options : valeurs simples seulement, extensions en liste de textes.
+function cleanOptions(raw) {
+  const out = {};
+  if (!isObj(raw)) return out;
+  for (const key of Object.keys(raw)) {
+    const v = raw[key];
+    if (key === 'expansions') out.expansions = strings(v, MAX_NAME);
+    else if (['string', 'number', 'boolean'].includes(typeof v) && key !== '__proto__') out[key] = v;
+  }
+  return out;
+}
+
+// Une partie terminée telle que l'historique l'affiche ; null si elle est inutilisable.
+function cleanEntry(e) {
+  if (!isObj(e)) return null;
+  const id = str(e.id, 64);
+  const gameId = str(e.gameId, MAX_NAME);
+  const players = Array.isArray(e.players) && e.players.length > 0 && e.players.length <= 20 && e.players.every((p) => str(p, MAX_NAME)) ? e.players : null;
+  const endedAt = num(e.endedAt);
+  if (!id || !gameId || !players || endedAt === null) return null;
+  const n = players.length;
+  if (!Array.isArray(e.scores) || e.scores.length !== n || e.scores.some((s) => num(s) === null)) return null;
+  if (!Array.isArray(e.winners) || e.winners.some((w) => !Number.isInteger(w) || w < 0 || w >= n)) return null;
+  const details = Array.isArray(e.details) && e.details.length === n && e.details.every((d) => typeof d === 'string') ? [...e.details] : undefined;
+  return {
+    id,
+    gameId,
+    startedAt: num(e.startedAt) ?? endedAt,
+    endedAt,
+    editedAt: num(e.editedAt) ?? undefined,
+    players: [...players],
+    options: cleanOptions(e.options),
+    scores: [...e.scores],
+    winners: [...new Set(e.winners)],
+    lowerWins: e.lowerWins === true,
+    unit: str(e.unit, 20) ?? 'pts',
+    details,
+    data: e.data ?? null, // propre à chaque jeu : son affichage est protégé dans app.js
+  };
 }
 
 function write() {
@@ -19,6 +83,9 @@ function write() {
     console.error('Sauvegarde impossible', err);
   }
 }
+
+// Après les fonctions de validation, que read() utilise.
+let state = read();
 
 const renameIn = (names, from, to) => names.map((n) => (n === from ? to : n));
 
@@ -58,7 +125,7 @@ export const store = {
     return [...names].sort((a, b) => a.localeCompare(b, 'fr'));
   },
   profile(name) {
-    return state.profiles[name] ?? {};
+    return Object.hasOwn(state.profiles, name) ? state.profiles[name] : {};
   },
   setProfile(name, patch) {
     state.profiles[name] = { ...state.profiles[name], ...patch };
@@ -109,15 +176,17 @@ export const store = {
       history: state.history,
     };
   },
+  // Fusionne une sauvegarde : seules les parties valides et nouvelles sont ajoutées ; les profils locaux restent prioritaires.
   importData(data) {
-    if (!Array.isArray(data?.history)) throw new Error('Fichier invalide');
+    if (!isObj(data) || !Array.isArray(data.history)) throw new Error('ce n’est pas une sauvegarde GameScoring');
     const known = new Set(state.history.map((e) => e.id));
-    const added = data.history.filter((e) => e?.id && !known.has(e.id));
+    const valid = data.history.map(cleanEntry).filter(Boolean);
+    const added = [...new Map(valid.filter((e) => !known.has(e.id)).map((e) => [e.id, e])).values()];
     state.history = [...state.history, ...added].sort((a, b) => b.endedAt - a.endedAt);
-    state.players = [...new Set([...state.players, ...(data.players ?? [])])];
-    state.profiles = { ...(data.profiles ?? {}), ...state.profiles };
-    state.favorites = [...new Set([...state.favorites, ...(data.favorites ?? [])])];
+    state.players = [...new Set([...state.players, ...strings(data.players, MAX_NAME)])].slice(0, 60);
+    state.profiles = Object.assign(dict(), cleanProfiles(data.profiles), state.profiles);
+    state.favorites = [...new Set([...state.favorites, ...strings(data.favorites, MAX_NAME)])];
     write();
-    return added.length;
+    return { added: added.length, skipped: data.history.length - valid.length };
   },
 };

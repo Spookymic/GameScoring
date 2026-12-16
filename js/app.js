@@ -58,6 +58,7 @@ const expansionNames = (game, options) => (game.expansions ?? [])
   .map((x) => x.name);
 
 const playersLabel = (min, max) => (min === max ? `${min} joueurs` : `${min} à ${max} joueurs`);
+const MAX_IMPORT_BYTES = 20 * 1024 * 1024; // le stockage du navigateur ne garde qu'environ 5 Mo ; la sauvegarde, indentée, pèse un peu plus
 const plural = (n, word) => `${n} ${word}${n > 1 ? 's' : ''}`;
 
 // Partage natif (Android) ; à défaut, copie dans le presse-papiers.
@@ -73,7 +74,13 @@ async function shareText(title, text) {
 
 // Courbe de l'évolution des scores d'une partie (jeux en manches uniquement).
 function evolution(game, { players, options, data }) {
-  const t = game.timeline?.({ players, options, data });
+  let t;
+  try {
+    t = game.timeline?.({ players, options, data });
+  } catch (err) {
+    console.error('Évolution illisible', err);
+    return h('p', { class: 'muted small' }, 'Les manches de cette partie sont illisibles : impossible de tracer l’évolution.');
+  }
   if (!t) return null;
   return scoreChart({ names: players, colors: colorsFor(players), points: t.points, unit: t.unit ?? 'pts', roundLabel: t.roundLabel ?? 'Manche' });
 }
@@ -335,7 +342,13 @@ function play() {
   // Le jeu dessine dans sa propre zone : certains modules la redessinent entièrement à chaque saisie.
   const gameRoot = h('div', { class: 'game-root' });
   const body = h('main', { class: `content play play-${game.id}` }, gameRoot);
-  game.render(gameRoot, ctx);
+  try {
+    game.render(gameRoot, ctx);
+  } catch (err) {
+    // Données abîmées (sauvegarde importée, ancienne version…) : on prévient au lieu de laisser un écran cassé.
+    console.error('Partie illisible', err);
+    gameRoot.replaceChildren(h('p', { class: 'empty' }, 'Les données de cette partie sont illisibles. Vous pouvez l’abandonner pour revenir à l’accueil.'));
+  }
 
   // Évolution des scores, recalculée à chaque ouverture.
   if (game.timeline) {
@@ -572,10 +585,17 @@ function stats() {
   // Sauvegarde et transfert
   const fileInput = h('input', { type: 'file', accept: 'application/json,.json', hidden: true, onchange: async (e) => {
     const file = e.target.files[0];
+    e.target.value = ''; // permet de réimporter le même fichier
     if (!file) return;
+    if (file.size > MAX_IMPORT_BYTES) return alert('Import impossible : le fichier dépasse 20 Mo, ce n’est pas une sauvegarde GameScoring.');
     try {
-      const added = store.importData(JSON.parse(await file.text()));
-      alert(`${plural(added, 'partie')} importée${added > 1 ? 's' : ''}.`);
+      let json;
+      try { json = JSON.parse(await file.text()); } catch { throw new Error('le fichier n’est pas au format JSON'); }
+      const { added, skipped } = store.importData(json);
+      alert([
+        `${plural(added, 'partie')} importée${added > 1 ? 's' : ''}.`,
+        skipped > 0 && `${plural(skipped, 'partie')} ignorée${skipped > 1 ? 's' : ''} car incomplète${skipped > 1 ? 's' : ''} ou abîmée${skipped > 1 ? 's' : ''}.`,
+      ].filter(Boolean).join('\n'));
       route();
     } catch (err) {
       alert(`Import impossible : ${err.message}`);
