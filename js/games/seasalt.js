@@ -1,5 +1,5 @@
 import { h } from '../dom.js';
-import { banner, cumulate, hasExpansion, PLAYER_COLORS, playerTabs, stepper } from '../components.js';
+import { banner, calcGrid, cumulate, hasExpansion, PLAYER_COLORS, playerTabs, stepper } from '../components.js';
 
 const TARGETS = { 2: 40, 3: 35, 4: 30 };
 const COLLECTIONS = {
@@ -97,8 +97,17 @@ export function cardPoints(hand, salt, event) {
   return { duos, collections, multipliers, mermaids, total: duos + collections + multipliers + mermaids };
 }
 
-function roundScores(round, salt) {
-  const pts = round.hands.map((hand) => cardPoints(hand, salt, round.event).total);
+// Saisie directe : chacun donne le total de ses cartes ; sirènes et bonus couleur restent saisis à part.
+const byScore = (options) => options.input === 'score';
+const DIRECT = [
+  { key: 'points', label: '🃏 Points des cartes', hint: 'Duos, collections, multiplicateurs et sirènes', input: 'num' },
+  { key: 'mermaid', label: '🧜 Sirènes', hint: 'Pour la victoire immédiate', max: 4 },
+  { key: 'bonus', label: '🎨 Bonus couleur', hint: 'Cartes de sa couleur la plus nombreuse (Dernière chance)', max: 20 },
+];
+const handPoints = (hand, salt, event, direct) => (direct ? Number(hand.points) || 0 : cardPoints(hand, salt, event).total);
+
+function roundScores(round, salt, direct = false) {
+  const pts = round.hands.map((hand) => handPoints(hand, salt, round.event, direct));
   const bonus = round.hands.map((hand) => hand.bonus ?? 0);
   if (round.mode === 'empty') return pts.map(() => 0);
   if (round.mode === 'stop') return pts;
@@ -122,6 +131,12 @@ export default {
   tagline: 'Paires, collections et sirènes',
   minPlayers: 2,
   maxPlayers: 4,
+  options: [
+    { key: 'input', type: 'choice', label: 'Saisie', default: 'cards', choices: [
+      { value: 'cards', label: 'Cartes de chaque joueur' },
+      { value: 'score', label: 'Points de chaque joueur' },
+    ] },
+  ],
   expansions: [
     { key: 'extrasalt', name: 'Extra Salt', description: 'Méduses, homards, étoiles de mer, hippocampe, bande de crabes' },
     { key: 'extrapepper', name: 'Extra Pepper', description: 'Un événement par manche' },
@@ -139,7 +154,8 @@ export default {
     const history = h('div', { class: 'stack' });
     let d = data.draft;
 
-    const handTotal = (i) => cardPoints(d.hands[i], salt, d.event).total;
+    const direct = byScore(options);
+    const handTotal = (i) => handPoints(d.hands[i], salt, d.event, direct);
     const tabs = playerTabs(players, {
       label: (i) => [h('span', null, players[i]), h('strong', null, handTotal(i))],
       renderPanel,
@@ -153,6 +169,7 @@ export default {
 
     function renderPanel(i) {
       const hand = d.hands[i];
+      if (direct) return h('div', { class: 'stack' }, calcGrid(DIRECT, hand, changed));
       const breakdown = h('p', { class: 'turn-preview' });
       const refreshBreakdown = () => {
         const s = cardPoints(hand, salt, d.event);
@@ -183,7 +200,7 @@ export default {
     }
 
     function drawEnd() {
-      const scores = roundScores({ ...d, scores: null }, salt);
+      const scores = roundScores({ ...d, scores: null }, salt, direct);
       const mermaidWin = d.event === 'mermaids' ? 3 : 4;
       const instant = players.findIndex((_, i) => (d.hands[i].mermaid ?? 0) >= mermaidWin);
       endSection.replaceChildren(...[
@@ -214,7 +231,7 @@ export default {
 
     function validate() {
       if (!confirm('Valider la manche ?')) return;
-      data.rounds.push({ ...d, scores: roundScores(d, salt) });
+      data.rounds.push({ ...d, scores: roundScores(d, salt, direct) });
       data.draft = newDraft(players);
       d = data.draft;
       ctx.save();
@@ -249,7 +266,7 @@ export default {
     }
 
     drawAll();
-    root.append(header, h('h3', { class: 'section-title' }, 'Cartes de chaque joueur'), tabs.el, endSection, history);
+    root.append(header, h('h3', { class: 'section-title' }, direct ? 'Points de chaque joueur' : 'Cartes de chaque joueur'), tabs.el, endSection, history);
   },
 
   timeline: ({ data }) => ({ points: cumulate(data.rounds.map((r) => r.scores)) }),

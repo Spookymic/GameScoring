@@ -46,11 +46,14 @@ const EDITIONS = {
 const edition = (options) => EDITIONS[options.edition] ?? EDITIONS.classic;
 const target = (options) => Number(options.target) || edition(options).target;
 const ownScoring = (options) => options.scoring === 'own';
-const handPoints = (hand, cards) => cards.reduce((acc, c) => acc + (c.value ? c.value * (hand[c.key] ?? 0) : hand[c.key] ?? 0), 0);
+// Saisie directe : la valeur de chaque main est tapée telle quelle (cards vaut alors null).
+const byScore = (options) => options.input === 'score';
+const cardsFor = (options, side) => (byScore(options) ? null : edition(options).cards(side));
+const handPoints = (hand, cards) => (!cards ? Number(hand.total) || 0 : cards.reduce((acc, c) => acc + (c.value ? c.value * (hand[c.key] ?? 0) : hand[c.key] ?? 0), 0));
 const newDraft = (players) => ({ winner: null, side: 'light', hands: players.map(() => ({})), eliminated: [] });
 
 function roundPoints(d, options, count) {
-  const cards = edition(options).cards(d.side);
+  const cards = cardsFor(options, d.side);
   const points = Array(count).fill(0);
   if (d.winner === null) return points;
   if (ownScoring(options)) {
@@ -85,6 +88,10 @@ export default {
       { value: 'winner', label: 'Le gagnant marque' },
       { value: 'own', label: 'Chacun ses points (le plus bas gagne)' },
     ] },
+    { key: 'input', type: 'choice', label: 'Saisie', default: 'cards', choices: [
+      { value: 'cards', label: 'Cartes de chaque main' },
+      { value: 'score', label: 'Valeur de chaque main' },
+    ] },
     { key: 'target', type: 'number', label: 'Score de fin de partie', default: 0, hint: '0 = valeur officielle : 500 (1000 en No Mercy)' },
   ],
 
@@ -101,7 +108,7 @@ export default {
       const goal = target(options);
       const reached = data.rounds.length > 0 && scores.some((s) => s >= goal);
       const winners = winnersBy(scores, ownScoring(options));
-      const cards = edition(options).cards(d.side);
+      const cards = cardsFor(options, d.side);
       const elimination = Boolean(edition(options).eliminationBonus) && !ownScoring(options);
       const preview = h('p', { class: 'turn-preview' });
       const refresh = () => {
@@ -128,7 +135,10 @@ export default {
               draw();
             } }),
             h('span', null, `Éliminé ce tour (règle de la pitié) : +${edition(options).eliminationBonus} au gagnant`)),
-          !out && cards.map((c) => h('div', { class: 'counter-line' },
+          !out && !cards && h('div', { class: 'counter-line' },
+            h('span', { class: 'counter-label' }, 'Valeur de la main', h('small', null, 'Total des cartes restées en main')),
+            h('div', { style: 'width:110px' }, numInput(hand.total, (v) => { hand.total = v; update(); }, { label: `Valeur de la main de ${players[i]}` }))),
+          !out && cards && cards.map((c) => h('div', { class: 'counter-line' },
             h('span', { class: 'counter-label' }, c.label, c.value && h('small', null, `${c.value} pts chacune`)),
             c.value
               ? stepper(hand[c.key] ?? 0, (v) => { hand[c.key] = v; update(); }, { min: 0, max: 50, label: c.label })
@@ -147,10 +157,10 @@ export default {
             class: `chip${d.winner === i ? ' on' : ''}`,
             onclick: () => { d.winner = i; d.eliminated = d.eliminated.filter((k) => k !== i); ctx.save(); draw(); },
           }, p))),
-          options.edition === 'flip' && h('div', { class: 'segmented' }, [['light', 'Côté clair'], ['dark', 'Côté sombre']].map(([value, label]) => h('label', null,
+          options.edition === 'flip' && cards && h('div', { class: 'segmented' }, [['light', 'Côté clair'], ['dark', 'Côté sombre']].map(([value, label]) => h('label', null,
             h('input', { type: 'radio', name: 'uno-side', checked: d.side === value, onchange: () => { d.side = value; ctx.save(); draw(); } }),
             h('span', null, label)))),
-          options.edition === 'flip' && h('p', { class: 'muted small' }, 'On compte le côté qui était en jeu à la fin de la manche.')),
+          options.edition === 'flip' && cards && h('p', { class: 'muted small' }, 'On compte le côté qui était en jeu à la fin de la manche.')),
         d.winner !== null && players.map((_, i) => i !== d.winner && handCard(i)),
         preview,
         h('button', { type: 'button', class: 'btn primary block', disabled: d.winner === null, onclick: () => {

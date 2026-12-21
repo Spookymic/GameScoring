@@ -2,6 +2,17 @@
 
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et les numéros de version suivent le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [1.11.0] - 2026-12-21
+
+### Ajouté
+
+- **Saisie directe du score** : une option « Saisie » à la création de la partie permet de taper le score de chaque joueur au lieu de détailler ses cartes.
+  - **Flip 7** : score de la manche (choix par défaut pour les nouvelles parties).
+  - **Sea Salt & Paper** : points des cartes ; les sirènes (victoire immédiate) et le bonus couleur (Dernière chance) restent saisis à part, et la règle de la Dernière chance s'applique toujours.
+  - **Uno** : valeur de chaque main.
+  - **Cabanga!** : pénalité de chaque main.
+- Les parties déjà commencées gardent la saisie par cartes.
+
 ## [1.10.1] - 2026-12-16
 
 ### Sécurité

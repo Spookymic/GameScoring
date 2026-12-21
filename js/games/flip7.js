@@ -1,6 +1,6 @@
 // Flip 7 (et Flip 7 Vengeance) : calculateur de manche par joueur, partie en 200 points.
 import { h } from '../dom.js';
-import { banner, cumulate, PLAYER_COLORS, playerTabs, winnersBy } from '../components.js';
+import { banner, cumulate, numInput, PLAYER_COLORS, playerTabs, winnersBy } from '../components.js';
 
 const TARGET = 200;
 const FLIP7_BONUS = 15;
@@ -8,12 +8,14 @@ const FLIP7_CARDS = 7;
 const MODIFIERS = [2, 4, 6, 8, 10];
 
 const vengeance = (options) => options.edition === 'vengeance';
+// Saisie directe du score de manche (les parties créées avant cette option restent en saisie par cartes).
+const byScore = (options) => options.input === 'score';
 const brutal = (options) => vengeance(options) && Boolean(options.brutal);
 const numbersFor = (options) => Array.from({ length: vengeance(options) ? 14 : 13 }, (_, k) => k);
 // Vengeance : le 13 porte-bonheur permet d'avoir deux 13.
 const maxCopies = (n, options) => (vengeance(options) && n === 13 ? 2 : 1);
 
-const emptyHand = () => ({ numbers: {}, mods: {}, double: false, bust: false, bonusTo: null });
+const emptyHand = () => ({ numbers: {}, mods: {}, double: false, bust: false, bonusTo: null, score: 0 });
 const cardCount = (hand) => Object.values(hand.numbers).reduce((a, b) => a + b, 0);
 const isFlip7 = (hand) => !hand.bust && cardCount(hand) >= FLIP7_CARDS;
 
@@ -37,6 +39,7 @@ function handScore(hand, options) {
 }
 
 function roundScores(hands, options) {
+  if (byScore(options)) return hands.map((hand) => Number(hand.score) || 0);
   const scores = hands.map((hand) => handScore(hand, options));
   if (brutal(options)) {
     hands.forEach((hand) => {
@@ -60,6 +63,10 @@ export default {
     { key: 'edition', type: 'choice', label: 'Édition', default: 'base', choices: [
       { value: 'base', label: 'Flip 7' },
       { value: 'vengeance', label: 'Flip 7 Vengeance' },
+    ] },
+    { key: 'input', type: 'choice', label: 'Saisie', default: 'score', choices: [
+      { value: 'score', label: 'Score de la manche' },
+      { value: 'cards', label: 'Cartes de chaque joueur' },
     ] },
     { key: 'brutal', type: 'checkbox', label: 'Mode sans pitié (scores négatifs, Flip 7 : +15 ou −15 à un adversaire)', default: false, visible: (o) => o.edition === 'vengeance' },
   ],
@@ -128,7 +135,7 @@ export default {
             h('button', { type: 'button', class: 'btn small primary', onclick: () => ctx.finish() }, 'Terminer'))),
         h('h3', { class: 'section-title' }, `Scores de la partie · objectif ${TARGET}`),
         h('div', { class: 'tabs' }, players.map((p, i) => h('div', { class: 'tab' }, h('span', null, p), h('strong', null, scores[i])))),
-        h('h3', { class: 'section-title' }, `Manche ${data.rounds.length + 1} : cartes de chaque joueur`),
+        h('h3', { class: 'section-title' }, `Manche ${data.rounds.length + 1} : ${byScore(options) ? 'score de chaque joueur' : 'cartes de chaque joueur'}`),
       ].filter(Boolean));
     }
 
@@ -157,15 +164,27 @@ export default {
       ].filter(Boolean));
     }
 
+    // Saisie directe : un champ par joueur, le tableau du bas se met à jour à chaque frappe.
+    const scoreBox = h('div', { class: 'stack' });
+    function drawScoreBox() {
+      scoreBox.replaceChildren(
+        ...players.map((p, i) => h('div', { class: 'counter-line', style: `border-left:5px solid ${PLAYER_COLORS[i % PLAYER_COLORS.length]};padding-left:8px` },
+          h('span', { class: 'counter-label' }, p),
+          h('div', { style: 'width:110px' }, numInput(data.hands[i].score, (v) => { data.hands[i].score = v; ctx.save(); drawFooter(); }, { label: `Score de ${p}` })))),
+        h('p', { class: 'muted small' }, brutal(options)
+          ? 'Saisissez le score final de chaque joueur, malus et −15 éventuel compris (il peut être négatif).'
+          : `Saisissez le score final de chaque joueur (0 s’il a sauté). Un Flip 7 rapporte +${FLIP7_BONUS}.`));
+    }
+
     function drawAll() {
       drawHeader();
-      tabs.refresh();
-      tabs.rerender();
+      if (byScore(options)) drawScoreBox();
+      else { tabs.refresh(); tabs.rerender(); }
       drawFooter();
     }
 
     drawAll();
-    root.append(header, tabs.el, footer);
+    root.append(header, byScore(options) ? scoreBox : tabs.el, footer);
   },
 
   timeline: ({ data }) => ({ points: cumulate(data.rounds) }),

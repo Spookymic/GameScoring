@@ -1,15 +1,20 @@
 // Cabanga! : à la fin de chaque manche, chacun marque les points de pénalité (1 à 3) des cartes restées en main.
 // La partie s'arrête dès qu'un joueur atteint 18 points ; le plus petit total gagne.
 import { h } from '../dom.js';
-import { banner, cumulate, PLAYER_COLORS, stepper, winnersBy } from '../components.js';
+import { banner, cumulate, numInput, PLAYER_COLORS, stepper, winnersBy } from '../components.js';
 
 const END_SCORE = 18;
 const VALUES = [1, 2, 3];
 
 const totals = (data, n) => Array.from({ length: n }, (_, i) => data.rounds.reduce((acc, r) => acc + r.scores[i], 0));
-const newDraft = (players) => ({ cards: players.map(() => [0, 0, 0]), finisher: null });
+const newDraft = (players) => ({ cards: players.map(() => [0, 0, 0]), direct: players.map(() => 0), finisher: null });
 const handScore = (cards) => VALUES.reduce((acc, v, k) => acc + v * (cards[k] ?? 0), 0);
-const draftScores = (d) => d.cards.map((c, i) => (i === d.finisher ? 0 : handScore(c)));
+// Saisie directe : la pénalité de chaque main est tapée telle quelle.
+const byScore = (options) => options.input === 'score';
+const draftScores = (d, options) => d.cards.map((c, i) => {
+  if (i === d.finisher) return 0;
+  return byScore(options) ? Number(d.direct?.[i]) || 0 : handScore(c);
+});
 
 export default {
   id: 'cabanga',
@@ -19,21 +24,28 @@ export default {
   tagline: 'Pénalités des cartes en main, fin à 18',
   minPlayers: 3,
   maxPlayers: 6,
+  options: [
+    { key: 'input', type: 'choice', label: 'Saisie', default: 'cards', choices: [
+      { value: 'cards', label: 'Cartes par valeur (1, 2, 3)' },
+      { value: 'score', label: 'Pénalité de chaque main' },
+    ] },
+  ],
 
   init: (players) => ({ rounds: [], draft: newDraft(players) }),
 
   render(root, ctx) {
-    const { players, data } = ctx;
+    const { players, data, options } = ctx;
     const n = players.length;
     draw();
 
     function draw() {
       const d = data.draft;
+      d.direct ??= players.map(() => 0);
       const scores = totals(data, n);
       const ended = data.rounds.length > 0 && scores.some((s) => s >= END_SCORE);
-      const roundOuts = players.map((_, i) => h('strong', { class: 'district-value' }, draftScores(d)[i]));
+      const roundOuts = players.map((_, i) => h('strong', { class: 'district-value' }, draftScores(d, options)[i]));
       const refresh = () => {
-        draftScores(d).forEach((s, i) => { roundOuts[i].textContent = s; });
+        draftScores(d, options).forEach((s, i) => { roundOuts[i].textContent = s; });
         ctx.save();
       };
 
@@ -49,18 +61,22 @@ export default {
             class: `chip${d.finisher === i ? ' on' : ''}`,
             onclick: () => { d.finisher = d.finisher === i ? null : i; ctx.save(); draw(); },
           }, p))),
-          h('p', { class: 'muted small' }, 'Pour les autres, comptez les cartes restées en main selon leurs symboles de pénalité.'),
+          h('p', { class: 'muted small' }, byScore(options)
+            ? 'Pour les autres, saisissez le total des symboles de pénalité des cartes restées en main.'
+            : 'Pour les autres, comptez les cartes restées en main selon leurs symboles de pénalité.'),
           players.map((p, i) => h('div', { class: 'counter-line', style: `--accent:${PLAYER_COLORS[i % PLAYER_COLORS.length]}` },
             h('span', { class: 'counter-label' }, p, i === d.finisher && h('small', null, 'Main vide')),
             i === d.finisher
               ? h('span')
-              : h('div', { class: 'zone-input' }, VALUES.map((v, k) => h('div', { class: 'stack', style: 'gap:2px;align-items:center' },
+              : byScore(options)
+                ? h('div', { style: 'width:110px' }, numInput(d.direct[i], (v) => { d.direct[i] = v; refresh(); }, { label: `Pénalité de ${p}` }))
+                : h('div', { class: 'zone-input' }, VALUES.map((v, k) => h('div', { class: 'stack', style: 'gap:2px;align-items:center' },
                 h('small', { class: 'muted' }, `${v} pt${v > 1 ? 's' : ''}`),
                 stepper(d.cards[i][k], (val) => { d.cards[i][k] = val; refresh(); }, { min: 0, max: 20, label: `${p} cartes à ${v}` })))),
             roundOuts[i])),
           h('button', { type: 'button', class: 'btn primary block', onclick: () => {
             if (!confirm('Valider la manche ?')) return;
-            data.rounds.push({ finisher: d.finisher, scores: draftScores(d) });
+            data.rounds.push({ finisher: d.finisher, scores: draftScores(d, options) });
             data.draft = newDraft(players);
             ctx.save();
             draw();
